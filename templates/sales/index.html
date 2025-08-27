@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Sales</h1>
+
+<a href="/sales/create" class="bg-green-600 text-white px-4 py-2 rounded mb-4 inline-block">Add Sale</a>
+
+<!-- Search Form -->
+<form method="GET" action="/sales" class="mb-4 flex">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by customer or vehicle" class="border p-2 rounded w-full">
+    <button type="submit" class="ml-2 bg-blue-600 text-white px-4 py-2 rounded">Search</button>
+</form>
+
+<table class="min-w-full bg-white shadow-md rounded mb-4">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Vehicle</th>
+            <th>Customer</th>
+            <th>Salesperson</th>
+            <th>Sale Date</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in sales %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }} {{ s[2] }}</td>
+            <td>{{ s[3] }}</td>
+            <td>{{ s[4] }}</td>
+            <td>{{ s[5] }}</td>
+            <td>${{ s[6] }}</td>
+            <td>
+                <a href="/sales/edit/{{ s[0] }}" class="text-blue-600">Edit</a> |
+                <a href="/sales/delete/{{ s[0] }}" class="text-red-600">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Pagination (same as before) -->
+<div class="flex justify-center space-x-2">
+    {% if page > 1 %}
+    <a href="/sales?page={{ page - 1 }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded">Previous</a>
+    {% endif %}
+    {% for p in range(1, total_pages + 1) %}
+        {% if p == page %}
+            <span class="px-3 py-1 bg-blue-600 text-white rounded">{{ p }}</span>
+        {% else %}
+            <a href="/sales?page={{ p }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded">{{ p }}</a>
+        {% endif %}
+    {% endfor %}
+    {% if page < total_pages %}
+    <a href="/sales?page={{ page + 1 }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}

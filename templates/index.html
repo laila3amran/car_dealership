@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Vehicles</h1>
+
+<!-- Search form -->
+<form method="GET" action="/" class="mb-4 flex space-x-2">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search brand or model" 
+           class="w-full border border-gray-300 p-2 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Search</button>
+</form>
+
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="min-w-full bg-white shadow-md rounded">
+    <thead class="bg-blue-600 text-white">
+        <tr>
+            <th class="py-2 px-4">ID</th>
+            <th class="py-2 px-4">Brand</th>
+            <th class="py-2 px-4">Model</th>
+            <th class="py-2 px-4">Year</th>
+            <th class="py-2 px-4">Price</th>
+            <th class="py-2 px-4">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vehicle in vehicles %}
+        <tr class="text-center border-b hover:bg-gray-100">
+            <td class="py-2 px-4">{{ vehicle[0] }}</td>
+            <td class="py-2 px-4">{{ vehicle[1] }}</td>
+            <td class="py-2 px-4">{{ vehicle[2] }}</td>
+            <td class="py-2 px-4">{{ vehicle[3] }}</td>
+            <td class="py-2 px-4">${{ vehicle[4] }}</td>
+            <td class="py-2 px-4 space-x-2">
+                <a href="/vehicles/edit/{{ vehicle[0] }}" class="text-blue-600 hover:underline">Edit</a>
+                <a href="/vehicles/delete/{{ vehicle[0] }}" class="text-red-600 hover:underline">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<!-- Pagination -->
+<div class="flex justify-center mt-4 space-x-2">
+    {% if page > 1 %}
+    <a href="/?page={{ page - 1 }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Previous</a>
+    {% endif %}
+
+    {% for p in range(1, total_pages + 1) %}
+        {% if p == page %}
+            <span class="px-3 py-1 bg-blue-600 text-white rounded">{{ p }}</span>
+        {% else %}
+            <a href="/?page={{ p }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">{{ p }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page < total_pages %}
+    <a href="/?page={{ page + 1 }}&search={{ search }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}

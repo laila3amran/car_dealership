@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Edit Sale</h1>
+
+<form method="POST" action="/sales/edit/{{ sale[0] }}" class="bg-white p-6 rounded shadow-md">
+    <div class="mb-4">
+        <label>Vehicle</label>
+        <select name="vehicle_id" class="w-full border p-2 rounded" required>
+            {% for v in vehicles %}
+            <option value="{{ v[0] }}" {% if v[0] == sale[1] %}selected{% endif %}>{{ v[1] }} {{ v[2] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-4">
+        <label>Customer</label>
+        <select name="customer_id" class="w-full border p-2 rounded" required>
+            {% for c in customers %}
+            <option value="{{ c[0] }}" {% if c[0] == sale[2] %}selected{% endif %}>{{ c[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-4">
+        <label>Salesperson</label>
+        <select name="salesperson_id" class="w-full border p-2 rounded" required>
+            {% for s in salespeople %}
+            <option value="{{ s[0] }}" {% if s[0] == sale[3] %}selected{% endif %}>{{ s[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-4">
+        <label>Sale Date</label>
+        <input type="date" name="sale_date" value="{{ sale[4] }}" class="w-full border p-2 rounded" required>
+    </div>
+    <div class="mb-4">
+        <label>Sale Price</label>
+        <input type="number" step="0.01" name="sale_price" value="{{ sale[5] }}" class="w-full border p-2 rounded" required>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Update Sale</button>
+</form>
+{% endblock %}

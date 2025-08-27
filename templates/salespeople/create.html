@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-10">
+    <h1 class="text-3xl font-bold mb-6 text-gray-700">Add Salesperson</h1>
+
+    <form method="POST" action="/salespeople/create" class="bg-[#F4EBD3] p-6 rounded-lg shadow-md">
+        <div class="mb-4">
+            <label class="block mb-2 text-gray-600 font-medium" for="name">Name</label>
+            <input type="text" id="name" name="name" class="w-full border border-[#555879] p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#98A1BC]" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block mb-2 text-gray-600 font-medium" for="email">Email</label>
+            <input type="email" id="email" name="email" class="w-full border border-[#555879] p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#98A1BC]" required>
+        </div>
+
+        <div class="mb-6">
+            <label class="block mb-2 text-gray-600 font-medium" for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" class="w-full border border-[#555879] p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#98A1BC]">
+        </div>
+
+        <button type="submit" class="w-full bg-[#555879] hover:bg-[#98A1BC] text-white font-semibold py-3 rounded-lg transition-colors">Add Salesperson</button>
+    </form>
+</div>
+{% endblock %}
